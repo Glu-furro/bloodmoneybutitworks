@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bsstg36sshfa8"]
+
+[ext_resource type="PackedScene" uid="uid://uqbrw4y6n5xh" path="res://Scenes/character.tscn" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://d0w0fsry7w0ws" path="res://Scenes/blood_bulb.tscn" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://dyuegyqrhtmvk" path="res://Scenes/room_gen.tscn" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://dbfgmgbshxv4e" path="res://Scenes/bloodorb.tscn" id="4_3dryh"]
+
+[node name="game" type="Node2D" unique_id=264518428]
+
+[node name="character" parent="." unique_id=554157008 instance=ExtResource("1_ebmjs")]
+position = Vector2(-3, 54)
+
+[node name="Camera2D" type="Camera2D" parent="character" unique_id=421465661]
+zoom = Vector2(4, 4)
+limit_left = -100000
+limit_right = 100000
+
+[node name="BloodBulb" parent="character" unique_id=1332873565 instance=ExtResource("2_qxrlw")]
+position = Vector2(-144, -81)
+scale = Vector2(0.2, 0.2)
+
+[node name="RoomGen" parent="." unique_id=378356594 instance=ExtResource("3_wrm1d")]
+
+[node name="bloodorb" parent="." unique_id=1980251937 instance=ExtResource("4_3dryh")]
+position = Vector2(-42, 43)
+
+[node name="Label" type="Label" parent="." unique_id=99956605]
+z_index = 5
+offset_left = 41.000015
+offset_top = -25.0
+offset_right = 234.00002
+offset_bottom = 102.0
+scale = Vector2(0.4554625, 0.49286035)
+text = "A,D to move
+Space to jump/exit blood
+Q to spray blood
+S to sink into blood
+W to rise in blood"
+
+[node name="Label" type="Label" parent="Label" unique_id=1315862738]
+z_index = 5
+layout_mode = 0
+offset_left = -298.59763
+offset_top = 81.15889
+offset_right = 59.402374
+offset_bottom = 208.15887
+scale = Vector2(0.4554625, 0.49286035)
+text = "Blood orbs regenerate blood
+Press S over a pool of blood to enter it
+Press space at the top of a blood pool to exit it
+You have limited blood"

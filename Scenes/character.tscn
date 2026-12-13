@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://uqbrw4y6n5xh"]
+
+[ext_resource type="Texture2D" uid="uid://buwdh6crdvads" path="res://Assets/pixil-frame-0 (9).png" id="1_lkv7d"]
+[ext_resource type="Script" uid="uid://k6lo3flfy6au" path="res://Scripts/character.gd" id="1_ushfy"]
+[ext_resource type="Texture2D" uid="uid://cuthcahtwn24a" path="res://Assets/pixil-frame-0 (15).png" id="3_owm7s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rd2qa"]
+size = Vector2(16, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pq6c7"]
+size = Vector2(16, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vswo7"]
+size = Vector2(2, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oh5jc"]
+size = Vector2(16, 11)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_etwd3"]
+size = Vector2(10, 2.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xa1bk"]
+size = Vector2(1, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_owm7s"]
+size = Vector2(14, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yhbck"]
+size = Vector2(8, 19)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yi28o"]
+size = Vector2(12, 6.5)
+
+[node name="character" type="CharacterBody2D" unique_id=554157008]
+z_index = 5
+collision_layer = 4
+script = ExtResource("1_ushfy")
+
+[node name="baseform" type="Node2D" parent="." unique_id=53840019]
+
+[node name="Sprite2D" type="Sprite2D" parent="baseform" unique_id=1565759036]
+texture = ExtResource("1_lkv7d")
+
+[node name="Area2D2" type="Area2D" parent="baseform" unique_id=1447604612]
+position = Vector2(0, 15)
+collision_layer = 0
+collision_mask = 2
+input_pickable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="baseform/Area2D2" unique_id=1134829819]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_rd2qa")
+
+[node name="Area2D" type="Area2D" parent="baseform" unique_id=1724015398]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="baseform/Area2D" unique_id=856675160]
+position = Vector2(0, 18.25)
+shape = SubResource("RectangleShape2D_pq6c7")
+
+[node name="Area2D3" type="Area2D" parent="baseform" unique_id=2086376280]
+position = Vector2(0, 14)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="baseform/Area2D3" unique_id=1397742348]
+shape = SubResource("RectangleShape2D_vswo7")
+
+[node name="CheckSky" type="Area2D" parent="baseform" unique_id=421238625]
+position = Vector2(0, 14)
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="baseform/CheckSky" unique_id=1034914380]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_oh5jc")
+
+[node name="bloodform" type="Node2D" parent="." unique_id=174471728]
+visible = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="bloodform" unique_id=1963510866]
+texture = ExtResource("3_owm7s")
+
+[node name="Area2D" type="Area2D" parent="bloodform" unique_id=1422585312]
+position = Vector2(0, -4)
+disable_mode = 2
+collision_layer = 0
+collision_mask = 8
+input_pickable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bloodform/Area2D" unique_id=344590092]
+position = Vector2(0, -1.75)
+shape = SubResource("RectangleShape2D_etwd3")
+
+[node name="BloodCheck" type="Node2D" parent="bloodform" unique_id=33068875]
+
+[node name="LeftCheck" type="Area2D" parent="bloodform/BloodCheck" unique_id=415301660]
+position = Vector2(-1, 0)
+collision_layer = 0
+collision_mask = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bloodform/BloodCheck/LeftCheck" unique_id=1234977516]
+position = Vector2(-6.5, 1.5)
+shape = SubResource("RectangleShape2D_xa1bk")
+
+[node name="RightCheck" type="Area2D" parent="bloodform/BloodCheck" unique_id=1767742377]
+position = Vector2(14, 0)
+collision_layer = 0
+collision_mask = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bloodform/BloodCheck/RightCheck" unique_id=1718778341]
+position = Vector2(-6.5, 1.5)
+shape = SubResource("RectangleShape2D_xa1bk")
+
+[node name="TopCheck" type="Area2D" parent="bloodform/BloodCheck" unique_id=707738285]
+position = Vector2(0, -1)
+collision_layer = 0
+collision_mask = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bloodform/BloodCheck/TopCheck" unique_id=2000894328]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_owm7s")
+
+[node name="BottomCheck" type="Area2D" parent="bloodform/BloodCheck" unique_id=1248711189]
+position = Vector2(0, 9)
+collision_layer = 0
+collision_mask = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bloodform/BloodCheck/BottomCheck" unique_id=1420825057]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_owm7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=94622515]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_yhbck")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1581053355]
+position = Vector2(0, 1.25)
+shape = SubResource("RectangleShape2D_yi28o")
+disabled = true
+
+[connection signal="body_entered" from="baseform/Area2D2" to="." method="_on_top_entered"]
+[connection signal="body_exited" from="baseform/Area2D2" to="." method="_on_top_exited"]
+[connection signal="body_entered" from="baseform/Area2D" to="." method="_on_bottom_entered"]
+[connection signal="body_exited" from="baseform/Area2D" to="." method="_on_bottom_exited"]
+[connection signal="body_entered" from="baseform/Area2D3" to="." method="_on_middle_entered"]
+[connection signal="body_exited" from="baseform/Area2D3" to="." method="_on_middle_exited"]
+[connection signal="body_entered" from="baseform/CheckSky" to="." method="_on_check_sky_body_entered"]
+[connection signal="body_exited" from="baseform/CheckSky" to="." method="_on_check_sky_body_exited"]
+[connection signal="body_entered" from="bloodform/Area2D" to="." method="CheckAboveEnter"]
+[connection signal="body_exited" from="bloodform/Area2D" to="." method="CheckAboveExit"]
+[connection signal="body_exited" from="bloodform/BloodCheck/LeftCheck" to="." method="_on_left_check_body_exited"]
+[connection signal="body_exited" from="bloodform/BloodCheck/RightCheck" to="." method="_on_right_check_body_exited"]
+[connection signal="body_exited" from="bloodform/BloodCheck/TopCheck" to="." method="_on_top_check_body_exited"]
+[connection signal="body_exited" from="bloodform/BloodCheck/BottomCheck" to="." method="_on_bottom_check_body_exited"]

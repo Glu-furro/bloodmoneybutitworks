@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ccpnuj26gcu6c"]
+
+[ext_resource type="Script" uid="uid://fye4gppqemvw" path="res://Scripts/blood.gd" id="1_8amu8"]
+[ext_resource type="Texture2D" uid="uid://d4lxihx05exk7" path="res://Assets/pixil-frame-0 (14).png" id="2_8amu8"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8amu8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yhbck"]
+size = Vector2(4.5, 4.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8amu8"]
+size = Vector2(3, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1b8m"]
+size = Vector2(7, 3)
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=663048768]
+show_behind_parent = true
+top_level = true
+z_index = 2
+collision_layer = 2
+collision_mask = 3
+collision_priority = 10.0
+physics_material_override = SubResource("PhysicsMaterial_8amu8")
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 10
+script = ExtResource("1_8amu8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1278682826]
+texture = ExtResource("2_8amu8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1468149493]
+shape = SubResource("RectangleShape2D_yhbck")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=279012522]
+shape = SubResource("RectangleShape2D_8amu8")
+disabled = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=757091746]
+shape = SubResource("RectangleShape2D_p1b8m")
+disabled = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

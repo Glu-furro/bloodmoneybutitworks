@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dpbs0hnfsfcr0"]
+
+[ext_resource type="Script" uid="uid://unwhnooi7g2c" path="res://godot-rapier2d/custom_nodes/rapier_rigid_body_2d.gd" id="1_bbima"]
+[ext_resource type="Script" uid="uid://3244mtuirox0" path="res://Scripts/newerblood.gd" id="1_wqjrf"]
+[ext_resource type="Texture2D" uid="uid://d4lxihx05exk7" path="res://Assets/pixil-frame-0 (14).png" id="2_wqjrf"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3re3f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yhbck"]
+size = Vector2(4, 4)
+
+[node name="NewerBlood" type="Node2D" unique_id=1673441915]
+script = ExtResource("1_wqjrf")
+
+[node name="RapierRigidBody2D" type="RigidBody2D" parent="." unique_id=1348744814]
+collision_layer = 2
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_3re3f")
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 10
+script = ExtResource("1_bbima")
+metadata/_custom_type_script = "uid://unwhnooi7g2c"
+
+[node name="Sprite2D" type="Sprite2D" parent="RapierRigidBody2D" unique_id=2041844339]
+texture = ExtResource("2_wqjrf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RapierRigidBody2D" unique_id=130477696]
+shape = SubResource("RectangleShape2D_yhbck")
+
+[connection signal="body_entered" from="RapierRigidBody2D" to="." method="_on_rapier_rigid_body_2d_body_entered"]
